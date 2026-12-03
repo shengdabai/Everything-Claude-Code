@@ -1,73 +1,33 @@
-# everything-claude-code
+# Everything Claude Code
 
-Curated, battle-tested Claude Code toolkit: 9 agents, 11 skills, 15 commands, rules, hooks & 15 MCP configs — install as a plugin or copy in.
+A collection of Claude Code agents, skills, commands, rules, hooks, and MCP configuration examples. Start by browsing individual files. Reading the examples does not require Claude Code, a plugin install, or a model call.
 
-## Business Context
+## Start here
 
-- **Category:** AI workflow infrastructure
-- **Audience:** AI builders, creators, independent developers, and small teams that want repeatable local AI workflows.
-- **Repository status:** Public repository. Keep examples, docs, and issues free of credentials, private data, and machine-specific paths.
-- **Topics:** agents, ai, awesome, claude, claude-code, hooks, mcp, skills, slash-commands
+| What you want to inspect | Repository entry |
+| --- | --- |
+| Plugin name, local source, and registration | [Marketplace manifest](.claude-plugin/marketplace.json) and [plugin manifest](.claude-plugin/plugin.json) |
+| Agent prompts and reusable workflows | [Agents](agents/), [skills](skills/), and [commands](commands/) |
+| Behavioral rules and working context | [Rules](rules/), [contexts](contexts/), and [examples](examples/) |
+| Commands that can run on Claude Code events | [Hook definitions](hooks/hooks.json) and [hook scripts](scripts/hooks/) |
+| Optional external tool configurations | [MCP examples](mcp-configs/) |
 
-## What This Project Is For
+For example, open a file under `skills/` and read its frontmatter and instructions before deciding whether to use it. The manifests describe the local collection. They do not prove that the plugin is installed, that a public marketplace listing is available, or that its components run in your Claude Code version. The [marketplace guide](plugins/README.md) explains general plugin concepts and also mentions unrelated plugins.
 
-- Curated, battle-tested Claude Code toolkit: 9 agents, 11 skills, 15 commands, rules, hooks & 15 MCP configs — install as a plugin or copy in.
-- Package repeatable AI workflows into reusable local assets.
-- Reduce one-off prompt work with versioned skills, guardrails, and handoff files.
+Do not copy the whole configuration into an active profile for a first look. Inspect hook commands and MCP destinations separately, then enable only what you need in a dedicated test profile. Never put real credentials in examples.
 
-## Where It Fits
+## Local checks
 
-This repository is part of a broader AI local-workbench operating model: reusable skills, local automation, auditable configuration, and repeatable delivery workflows.
+The repository has no npm package to install. With Node.js available, you can check the two manifests from the repository root:
 
-## Technical Overview
+```bash
+node -e 'const fs=require("node:fs"); for (const p of [".claude-plugin/marketplace.json",".claude-plugin/plugin.json"]) JSON.parse(fs.readFileSync(p,"utf8"))'
+```
 
-- **Primary language:** JavaScript
-- **Detected stack:** JavaScript
-- **Default branch:** `main`
-- **Visibility:** `PUBLIC`
-- **License:** MIT License
+The [test runner](tests/run-all.js) runs three Node.js suites for utility functions, package-manager selection, and hooks. Run `node tests/run-all.js` only in an isolated test account or container. Hook tests can write a session fixture and a compaction log beneath the Node process’s home directory. Review all three suite summaries, not just the final exit code. These tests do not install a plugin, connect an MCP server, or verify a live Claude Code session.
 
-## Repository Map
+## 中文速览
 
-- `scripts`
-- `tests`
-- `.claude-plugin`
-- `.claude`
-- `CONTRIBUTING.md`
-- `LICENSE`
-- `README.md`
-- `SECURITY.md`
-- `agents`
-- `commands`
-- `contexts`
-- `examples`
+先读上表中的单个代理、技能或命令，再决定是否启用。想看插件声明时，先看两个 manifest。想看自动执行行为时，先看 Hook 定义，再看它调用的脚本。不要把整套示例复制到日常配置。只看内容不需要安装，运行 Hook 测试要用隔离环境。
 
-## Quick Start
-
-No universal setup command is declared yet. Start by inspecting the repository map above and the project-specific scripts or docs committed with the code.
-
-## Operating Notes
-
-- Keep real credentials out of the repository. Use local environment files, GitHub repository secrets, or the deployment platform secret manager.
-- If a `.env.example` file exists, treat it as documentation only; never commit filled-in `.env` files.
-- Before publishing screenshots, demos, or client examples, remove private names, internal paths, account IDs, and API endpoints.
-- The `Repository Hygiene` workflow is a lightweight guardrail, not a replacement for product-specific tests.
-
-## Delivery Checklist
-
-- [ ] README describes the user, business outcome, and operating boundary.
-- [ ] Setup or preview commands are current and do not rely on private machine state.
-- [ ] No real secrets, private user data, or machine-local state are tracked.
-- [ ] Screenshots, demos, or sample outputs are safe to share publicly when the repository is public.
-- [ ] Product-specific tests or smoke checks are documented before production use.
-
-## Roadmap
-
-- Tighten the fastest path from clone to useful demo.
-- Add project-specific screenshots, sample outputs, or a short walkthrough where useful.
-- Promote repeated manual steps into scripts, tests, or documented workflows.
-- Keep security, privacy, and licensing boundaries explicit as the project evolves.
-
-## Maintainer Notes
-
-Maintained by [Tony Sheng](https://github.com/shengdabai). This README is written as a business-facing handoff: it should help a future collaborator, client, or reviewer understand why the repository exists, how to inspect it, and what must be true before it is reused or shipped.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and original author details, [SECURITY.md](SECURITY.md) for reporting, and [MIT LICENSE](LICENSE) for license terms. This repository is maintained by [Tony Sheng](https://github.com/shengdabai).
